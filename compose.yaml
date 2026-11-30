@@ -1,0 +1,13 @@
+# Alternativa OPCIONAL para quem tem Docker e ainda não tem MongoDB em execução.
+# Inicie com: docker compose up -d
+services:
+  mongodb:
+    image: mongo:7
+    container_name: ong_c3_mongodb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - ong_c3_mongo_data:/data/db
+volumes:
+  ong_c3_mongo_data:
